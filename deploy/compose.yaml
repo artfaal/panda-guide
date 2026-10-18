@@ -1,0 +1,24 @@
+services:
+  panda-api:
+    build:
+      context: ../backend
+    image: panda-api:local
+    container_name: panda-api
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    environment:
+      PANDA_ORIGIN: https://pub.artfaal.ru
+      PANDA_DB: /data/panda.sqlite3
+      PANDA_SITE: /app/site
+      PANDA_HOST: 0.0.0.0
+      PANDA_PORT: "8080"
+    volumes:
+      - ../backend:/app/backend:ro
+      - ${PANDA_SITE_HOST:-../site}:/app/site:ro
+      - ./data:/data:rw
+    networks:
+      - caddy
+networks:
+  caddy:
+    external: true
