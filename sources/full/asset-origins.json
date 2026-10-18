@@ -1,0 +1,339 @@
+[
+  {
+    "asset": "site/assets/step-1-measure.png",
+    "source": "sources/panda-user-photos.pdf",
+    "source_sha256": "65f2e051b3b512a6e8d4040e50dafa02aafc8c903a811e183d0e85235c7d0e84",
+    "pdf_page_1_based": 1,
+    "printed_page": "Speedy Start Guide (unnumbered)",
+    "region_preview_1240x2048": [
+      35,
+      480,
+      395,
+      765
+    ],
+    "clip_pdf_points": [
+      42.803419051631806,
+      587.025260925293,
+      483.0671578684161,
+      935.5715095996857
+    ],
+    "dimensions_px": [
+      442,
+      349
+    ],
+    "sha256": "915e1d2cadb0b41e2f284ef2666b9559c258f619c787e97e6a65272ea74ec685",
+    "method": "PyMuPDF rectangular crop/render, 72 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/step-1-measure.png",
+    "source_url": "User-supplied /Users/artfaal/Downloads/Panda.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/step-2-rinse.png",
+    "source": "sources/panda-user-photos.pdf",
+    "source_sha256": "65f2e051b3b512a6e8d4040e50dafa02aafc8c903a811e183d0e85235c7d0e84",
+    "pdf_page_1_based": 1,
+    "printed_page": "Speedy Start Guide (unnumbered)",
+    "region_preview_1240x2048": [
+      440,
+      470,
+      810,
+      790
+    ],
+    "clip_pdf_points": [
+      538.1001252205141,
+      574.7955679893494,
+      990.5934123377646,
+      966.1457419395447
+    ],
+    "dimensions_px": [
+      453,
+      393
+    ],
+    "sha256": "fa8b02849e9ababf99f31536c2663a2674408d72669967a6526c35f2b6ece189",
+    "method": "PyMuPDF rectangular crop/render, 72 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/step-2-rinse.png",
+    "source_url": "User-supplied /Users/artfaal/Downloads/Panda.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/step-3-water.png",
+    "source": "sources/panda-user-photos.pdf",
+    "source_sha256": "65f2e051b3b512a6e8d4040e50dafa02aafc8c903a811e183d0e85235c7d0e84",
+    "pdf_page_1_based": 1,
+    "printed_page": "Speedy Start Guide (unnumbered)",
+    "region_preview_1240x2048": [
+      865,
+      535,
+      1140,
+      770
+    ],
+    "clip_pdf_points": [
+      1057.855927990329,
+      654.2885720729828,
+      1394.16850625315,
+      941.6863560676575
+    ],
+    "dimensions_px": [
+      338,
+      288
+    ],
+    "sha256": "e165034b380aa4340192de6b94fe1e02332c72e6abdfd57b1085eeb653ce0c4f",
+    "method": "PyMuPDF rectangular crop/render, 72 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/step-3-water.png",
+    "source_url": "User-supplied /Users/artfaal/Downloads/Panda.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/step-4-menu.png",
+    "source": "sources/panda-user-photos.pdf",
+    "source_sha256": "65f2e051b3b512a6e8d4040e50dafa02aafc8c903a811e183d0e85235c7d0e84",
+    "pdf_page_1_based": 1,
+    "printed_page": "Speedy Start Guide (unnumbered)",
+    "region_preview_1240x2048": [
+      40,
+      1230,
+      405,
+      1515
+    ],
+    "clip_pdf_points": [
+      48.918193201864916,
+      1504.2522311210632,
+      495.2967061688823,
+      1852.798479795456
+    ],
+    "dimensions_px": [
+      448,
+      349
+    ],
+    "sha256": "9003a1d409f0f837722c77d32dcb55ff2aeb3a8055421342dfc2711db8ca5c54",
+    "method": "PyMuPDF rectangular crop/render, 72 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/step-4-menu.png",
+    "source_url": "User-supplied /Users/artfaal/Downloads/Panda.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/step-5-start.png",
+    "source": "sources/panda-user-photos.pdf",
+    "source_sha256": "65f2e051b3b512a6e8d4040e50dafa02aafc8c903a811e183d0e85235c7d0e84",
+    "pdf_page_1_based": 1,
+    "printed_page": "Speedy Start Guide (unnumbered)",
+    "region_preview_1240x2048": [
+      435,
+      1245,
+      795,
+      1520
+    ],
+    "clip_pdf_points": [
+      531.985351070281,
+      1522.5967705249786,
+      972.2490898870652,
+      1858.9133262634277
+    ],
+    "dimensions_px": [
+      442,
+      337
+    ],
+    "sha256": "d24ae8d9beae11163c4bad12b5719ed56de2a03935c79df28c191e3d4486b60f",
+    "method": "PyMuPDF rectangular crop/render, 72 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/step-5-start.png",
+    "source_url": "User-supplied /Users/artfaal/Downloads/Panda.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/panel-original.png",
+    "source": "sources/panda-official-2021.pdf",
+    "source_sha256": "34e98de9ff3c832d23fd97e428adbef31f38a73706aa241329eb0c3990389b35",
+    "pdf_page_1_based": 8,
+    "printed_page": 7,
+    "clip_pdf_points": [
+      76,
+      88,
+      518,
+      352
+    ],
+    "dimensions_px": [
+      884,
+      528
+    ],
+    "sha256": "83e39a5e3aa42379029e2a634554ddbf526784e1655a4a800546bbb59e0ce999",
+    "method": "PyMuPDF rectangular crop/render, 144 dpi, RGB, no retouching",
+    "copied_from": "prototype/assets/panel-original.png",
+    "source_url": "https://yum-asia.com/wp-content/uploads/sites/4/2021/07/Panda-YUM-EN06-Manual-EN.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/appliance-original.png",
+    "source": "sources/panda-official-2024.pdf",
+    "source_sha256": "7d2613ea1d787e063d0ae56ef5a761e6e55d338211e6a82cba9d033d715c653a",
+    "pdf_page_1_based": 7,
+    "printed_page": 6,
+    "clip_pdf_points": [
+      80,
+      197,
+      510,
+      490
+    ],
+    "dimensions_px": [
+      860,
+      586
+    ],
+    "sha256": "a37ec6587ecd53a40c4fbe504d6ed4451b110b7c1e410a52ec818b7f57a76728",
+    "method": "PyMuPDF rectangular crop/render, 144 dpi, RGB, no retouching",
+    "copied_from": "sources/appliance-original.png",
+    "source_url": "https://yum-asia.com/uk/wp-content/uploads/sites/3/2024/11/Panda-YUM-EN06-Manual-EN.pdf",
+    "copy_method": "Byte-for-byte copy; original extraction metadata retained"
+  },
+  {
+    "asset": "site/assets/inner-lid-original.png",
+    "source": "sources/panda-official-2024.pdf",
+    "source_url": "https://yum-asia.com/uk/wp-content/uploads/sites/3/2024/11/Panda-YUM-EN06-Manual-EN.pdf",
+    "source_sha256": "7d2613ea1d787e063d0ae56ef5a761e6e55d338211e6a82cba9d033d715c653a",
+    "pdf_page_1_based": 18,
+    "printed_page": 17,
+    "clip_pdf_points": [
+      77,
+      578,
+      251,
+      710
+    ],
+    "dimensions_px": [
+      522,
+      396
+    ],
+    "sha256": "a42608056ed02b10373d8b66f3b8b50e7d60dbbb716b1e4ef41a405066ce0028",
+    "method": "PyMuPDF rectangular crop/render, 216 dpi, RGB, no retouching",
+    "source_image_tiles": [
+      {
+        "xref": 266,
+        "bbox_pdf_points": [
+          77.63999938964844,
+          579.0,
+          250.4399871826172,
+          709.4400024414062
+        ],
+        "native_dimensions_px": [
+          360,
+          272
+        ]
+      }
+    ]
+  },
+  {
+    "asset": "site/assets/steam-cap-original.png",
+    "source": "sources/panda-official-2024.pdf",
+    "source_url": "https://yum-asia.com/uk/wp-content/uploads/sites/3/2024/11/Panda-YUM-EN06-Manual-EN.pdf",
+    "source_sha256": "7d2613ea1d787e063d0ae56ef5a761e6e55d338211e6a82cba9d033d715c653a",
+    "pdf_page_1_based": 19,
+    "printed_page": 18,
+    "clip_pdf_points": [
+      72,
+      292,
+      226,
+      406
+    ],
+    "dimensions_px": [
+      462,
+      342
+    ],
+    "sha256": "d0a88fc16cb6eade5647152358dc6172fe1617fd1965bce40606aef0fe08686e",
+    "method": "PyMuPDF rectangular crop/render, 216 dpi, RGB, no retouching",
+    "source_image_tiles": [
+      {
+        "xref": 269,
+        "bbox_pdf_points": [
+          72.47999572753906,
+          292.32000732421875,
+          225.59999084472656,
+          360.7200012207031
+        ],
+        "native_dimensions_px": [
+          319,
+          142
+        ]
+      },
+      {
+        "xref": 271,
+        "bbox_pdf_points": [
+          72.47999572753906,
+          360.7200012207031,
+          225.59999084472656,
+          405.8399963378906
+        ],
+        "native_dimensions_px": [
+          319,
+          94
+        ]
+      }
+    ]
+  },
+  {
+    "asset": "site/assets/condensation-collector-original.png",
+    "source": "sources/panda-official-2024.pdf",
+    "source_url": "https://yum-asia.com/uk/wp-content/uploads/sites/3/2024/11/Panda-YUM-EN06-Manual-EN.pdf",
+    "source_sha256": "7d2613ea1d787e063d0ae56ef5a761e6e55d338211e6a82cba9d033d715c653a",
+    "pdf_page_1_based": 19,
+    "printed_page": 18,
+    "clip_pdf_points": [
+      434,
+      420,
+      535,
+      506
+    ],
+    "dimensions_px": [
+      303,
+      258
+    ],
+    "sha256": "cbffeaa273e24cf7017263aacca125a2c39e1e75fc7d79ff0f0cf8696578b728",
+    "method": "PyMuPDF rectangular crop/render, 216 dpi, RGB, no retouching",
+    "source_image_tiles": [
+      {
+        "xref": 273,
+        "bbox_pdf_points": [
+          434.6400146484375,
+          420.8399963378906,
+          534.47998046875,
+          505.44000244140625
+        ],
+        "native_dimensions_px": [
+          208,
+          176
+        ]
+      }
+    ]
+  },
+  {
+    "asset": "site/assets/water-level-original.png",
+    "source": "sources/panda-official-2024.pdf",
+    "source_url": "https://yum-asia.com/uk/wp-content/uploads/sites/3/2024/11/Panda-YUM-EN06-Manual-EN.pdf",
+    "source_sha256": "7d2613ea1d787e063d0ae56ef5a761e6e55d338211e6a82cba9d033d715c653a",
+    "pdf_page_1_based": 13,
+    "printed_page": 12,
+    "clip_pdf_points": [
+      66,
+      191,
+      280,
+      329
+    ],
+    "dimensions_px": [
+      642,
+      414
+    ],
+    "sha256": "4ff9c2f4e8d1ba65cc128b0efcef8617c8c6dde80484327eadcce61bf36d7b31",
+    "method": "PyMuPDF rectangular crop/render, 216 dpi, RGB, no retouching",
+    "source_image_tiles": [
+      {
+        "xref": 237,
+        "bbox_pdf_points": [
+          66.0,
+          177.59999084472656,
+          279.5999755859375,
+          328.67999267578125
+        ],
+        "native_dimensions_px": [
+          445,
+          315
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-18T15:50:24Z",
+  "title": "Design System: Panda",
+  "extensions": {
+    "colorMeta": {
+      "green": {
+        "role": "primary",
+        "displayName": "Зелёный акцент"
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Светлая зелёная подложка"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Почти белая бумага"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Основной текст"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Пояснения и подписи"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Разделители"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Название",
+        "purpose": "Заголовок первого уровня."
+      },
+      "headline": {
+        "displayName": "Раздел",
+        "purpose": "Заголовок второго уровня."
+      },
+      "title": {
+        "displayName": "Действие",
+        "purpose": "Заголовок третьего уровня."
+      },
+      "body": {
+        "displayName": "Основной текст",
+        "purpose": "Базовый текст; до 540 px размер составляет 16 px."
+      },
+      "caption": {
+        "displayName": "Подпись",
+        "purpose": "Подписи оригинальных рисунков."
+      },
+      "lead": {
+        "displayName": "Вступление",
+        "purpose": "Краткое назначение страницы; до 540 px размер составляет 1rem."
+      },
+      "subheading": {
+        "displayName": "Подзаголовок",
+        "purpose": "Заголовки четвёртого уровня в справочных разделах."
+      },
+      "label": {
+        "displayName": "Навигация",
+        "purpose": "Ссылки оглавления и быстрые переходы."
+      },
+      "note": {
+        "displayName": "Примечание",
+        "purpose": "Примечания и перевод подписей к рисункам."
+      },
+      "permalink": {
+        "displayName": "Прямая ссылка",
+        "purpose": "Ссылка на начало рецепта."
+      },
+      "disclosure": {
+        "displayName": "Неполадка",
+        "purpose": "Заголовок раскрываемого блока неполадки."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "mobile-contents",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "540px"
+      }
+    ],
+    "snapshot": {
+      "status": "full-guide-approved-direction",
+      "source": "site/style.css",
+      "sourceHtml": "site/index.html",
+      "userDesignApproval": "approved",
+      "colorRamps": "omitted: no tonal ramps are defined in the source CSS; no synthetic palette added",
+      "breakpointCondition": "max-width",
+      "surface": ".impeccable/surfaces/full-guide.md"
+    }
+  },
+  "components": [
+    {
+      "name": "Навигация по разделам",
+      "kind": "nav",
+      "refersTo": "contents-nav",
+      "description": "Семь якорных ссылок: боковое оглавление на широком экране, штатный details до 900 px; две колонки ссылок до 900 px и одна до 540 px.",
+      "html": "<nav class=\"ds-contents\" aria-label=\"Разделы инструкции\"><p>На этой странице</p><a href=\"#quick-start\">Быстрый старт</a><a href=\"#device\">Устройство и кнопки</a><a href=\"#programs\">Режимы</a><a href=\"#good-rice\">Хороший рис</a><a href=\"#recipes\">Рецепты и крупы</a><a href=\"#problems\">Неполадки</a><a href=\"#care\">Уход</a></nav><details class=\"ds-mobile-contents\"><summary>Оглавление · 7 разделов</summary><nav aria-label=\"Разделы инструкции\"><a href=\"#quick-start\">Быстрый старт</a><a href=\"#device\">Устройство и кнопки</a><a href=\"#programs\">Режимы</a><a href=\"#good-rice\">Хороший рис</a><a href=\"#recipes\">Рецепты и крупы</a><a href=\"#problems\">Неполадки</a><a href=\"#care\">Уход</a></nav></details>",
+      "css": ".ds-contents, .ds-mobile-contents { font-family: \"Golos Text\", sans-serif; color: var(--ink); font-size: 17px; line-height: 1.65; } .ds-contents { align-self: start; position: sticky; top: 36px; padding-top: 52px; } .ds-contents p { color: var(--muted); font-size: .78rem; margin: 0 0 16px; } .ds-contents a { display: block; width: fit-content; margin-bottom: 12px; font-size: .9rem; } .ds-mobile-contents { display: none; } .ds-contents a, .ds-mobile-contents a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; } .ds-contents a:hover, .ds-mobile-contents a:hover { text-decoration-thickness: 2px; } .ds-mobile-contents summary { cursor: pointer; color: var(--green); } .ds-mobile-contents summary:hover { text-decoration: underline; text-underline-offset: .2em; } .ds-contents a:focus-visible, .ds-mobile-contents a:focus-visible, .ds-mobile-contents summary:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 2px; } @media (max-width: 900px) { .ds-contents { display: none; } .ds-mobile-contents { display: block; padding: 18px 0; border-bottom: 1px solid var(--rule); } .ds-mobile-contents nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; padding: 20px 0 4px; } .ds-mobile-contents a { font-size: .9rem; } } @media (max-width: 540px) { .ds-mobile-contents { font-size: 16px; } .ds-mobile-contents nav { grid-template-columns: minmax(0, 1fr); gap: 12px; } }"
+    },
+    {
+      "name": "Заголовок шага",
+      "kind": "custom",
+      "refersTo": "step-heading",
+      "description": "Текстовый образец нумерации шага и разделителя. Оригинальный рисунок не входит в этот фрагмент.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><h3>Отмерьте рис</h3></li></ol>",
+      "css": ".ds-steps { font-family: \"Golos Text\", sans-serif; color: var(--ink); line-height: 1.65; } .ds-steps { list-style: none; padding: 0; margin: 0; counter-reset: steps; } .ds-step { counter-increment: steps; border-top: 1px solid var(--rule); padding: 32px 0 36px; } .ds-step h3 { margin: 0 0 16px; font-weight: 600; line-height: 1.15; text-wrap: balance; font-size: 1.35rem; letter-spacing: -.02em; display: flex; gap: 12px; align-items: baseline; } .ds-step h3::before { content: counter(steps); color: var(--green); font-variant-numeric: tabular-nums; font-size: .85em; } @media (max-width: 540px) { .ds-step { padding: 28px 0 32px; } }"
+    },
+    {
+      "name": "Таблица программ",
+      "kind": "custom",
+      "refersTo": "programs-table",
+      "description": "Шапка и одна строка существующей двухколоночной таблицы.",
+      "html": "<table class=\"ds-table\"><thead><tr><th scope=\"col\">Программа</th><th scope=\"col\">Назначение и настройки</th></tr></thead><tbody><tr><th scope=\"row\"><span class=\"ds-program\" lang=\"en\">BROWN</span><span class=\"ds-program-ru\">Бурый рис</span></th><td><p>Бурый длиннозёрный или короткозёрный рис.</p><p class=\"ds-settings\">Автоматически, около <strong>62 мин</strong>.</p></td></tr></tbody></table>",
+      "css": ".ds-table { font-family: \"Golos Text\", sans-serif; color: var(--ink); line-height: 1.65; } .ds-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .ds-table thead { background: var(--soft); } .ds-table th, .ds-table td { text-align: left; vertical-align: top; padding: 20px 18px; border-bottom: 1px solid var(--rule); } .ds-table thead th { font-size: .8rem; color: var(--green); font-weight: 600; padding-top: 13px; padding-bottom: 13px; } .ds-table th:first-child { width: 29%; } .ds-table tbody th { font-weight: 600; font-size: .88rem; } .ds-program { display: block; line-height: 1.45; } .ds-program-ru { display: block; margin-top: 5px; color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.45; } .ds-table td { font-size: .94rem; } .ds-table p { margin: 0 0 .65em; } .ds-table p:last-child { margin-bottom: 0; } .ds-table strong { font-weight: 600; } .ds-settings { color: var(--muted); font-size: .9rem; } @media (max-width: 540px) { .ds-table th, .ds-table td { padding: 18px 10px; } .ds-table th:first-child { width: 34%; padding-left: 0; } .ds-table thead th:first-child { padding-left: 10px; } .ds-table td { padding-right: 0; font-size: .92rem; line-height: 1.6; } .ds-table tbody th { font-size: .8rem; } .ds-program { overflow-wrap: anywhere; } } @media (max-width: 540px) { .ds-table th, .ds-table td { overflow-wrap: anywhere; } }"
+    },
+    {
+      "name": "Быстрые переходы",
+      "kind": "nav",
+      "refersTo": "quick-links",
+      "description": "Четыре ссылки на действия; переносятся при нехватке ширины.",
+      "html": "<nav class=\"ds-quick-links\" aria-label=\"Быстрые переходы\"><a href=\"#quick-start\">Сварить рис</a><a href=\"#programs\">Выбрать режим</a><a href=\"#care\">Очистить</a><a href=\"#problems\">Решить проблему</a></nav>",
+      "css": ".ds-quick-links { font-family: \"Golos Text\", sans-serif; line-height: 1.65; display: flex; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 40px; font-size: .9rem; } .ds-quick-links a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; } .ds-quick-links a:hover { text-decoration-thickness: 2px; } .ds-quick-links a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 2px; } @media (max-width: 540px) { .ds-quick-links { padding-bottom: 32px; } }"
+    },
+    {
+      "name": "Прямая ссылка на рецепт",
+      "kind": "custom",
+      "refersTo": "recipe-permalink",
+      "description": "Обычная ссылка на якорь рецепта, работающая при открытии адреса и перезагрузке страницы.",
+      "html": "<a class=\"ds-recipe-link\" href=\"#congee\">Ссылка на рецепт</a>",
+      "css": ".ds-recipe-link { display: inline-block; font-family: \"Golos Text\", sans-serif; font-size: .8rem; line-height: 1.65; margin-bottom: 16px; color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; } .ds-recipe-link:hover { text-decoration-thickness: 2px; } .ds-recipe-link:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 2px; }"
+    },
+    {
+      "name": "Раскрываемая неполадка",
+      "kind": "custom",
+      "refersTo": "problem-disclosure",
+      "description": "Штатные details/summary: заголовок неполадки и список причин или действий; открытие без JavaScript.",
+      "html": "<details class=\"ds-problem\"><summary>Рис слишком твёрдый или слишком мягкий</summary>\n<ul>\n<li>Проверьте, стоит ли прибор на ровной поверхности: при наклоне уровень воды получается неравномерным, и это влияет на приготовление.</li>\n<li>Текстура зависит от обработки риса. См. <a href=\"#good-rice\">«Как получить хороший рис»</a> — подраздел «Если результат отличается от ожидаемого».</li>\n<li>При использовании <a href=\"#preset\">«К нужному времени · PRESET»</a> рис долго находится в воде и может получиться мягче.</li>\n<li>«Быстрое приготовление · QUICK COOK» может давать более твёрдый рис.</li>\n<li>Убедитесь, что внутренняя чаша не деформирована.</li>\n<li>Если не разрыхлили рис после приготовления, сделайте это, чтобы испарилась лишняя вода.</li>\n</ul>\n</details>",
+      "css": ".ds-problem { font-family: \"Golos Text\", sans-serif; color: var(--ink); font-size: 17px; line-height: 1.65; border-top: 1px solid var(--rule); padding: 18px 0; } .ds-problem summary { cursor: pointer; color: var(--green); font-weight: 600; line-height: 1.5; } .ds-problem summary:hover { text-decoration: underline; text-underline-offset: .2em; } .ds-problem summary:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; border-radius: 2px; } .ds-problem[open] summary { margin-bottom: 18px; } .ds-problem ul { margin-top: 0; padding-left: 1.5em; } .ds-problem li { max-width: 70ch; margin-bottom: .6em; } @media (max-width: 540px) { .ds-problem { font-size: 16px; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Инструкция рядом с рисоваркой",
+    "overview": "Светлая страница с тёмным текстом и спокойным зелёным акцентом. Иерархию создают размер шрифта, свободное место и тонкие разделители. Оригинальные рисунки помогают узнавать детали прибора.\n\nПользователь одобрил оформление прототипа 18 октября 2026 года. Полный справочник сохраняет это направление. Значения извлечены из [CSS](site/style.css), который остаётся источником текущих стилей. Состав страницы и режим чтения описаны в [surface brief](.impeccable/surfaces/full-guide.md).",
+    "keyCharacteristics": [
+      "Локальный Golos Text с обычным и полужирным начертаниями.",
+      "Одна зелёная акцентная группа на почти белом фоне.",
+      "Последовательность шагов и двухколоночная таблица программ.",
+      "Оригинальные рисунки, открывающиеся крупнее по ссылке.",
+      "Якорная навигация и штатные раскрываемые блоки HTML."
+    ],
+    "rules": [],
+    "dos": [
+      "**Do** сохранять светлый фон, спокойный зелёный акцент и ясную иерархию текста.",
+      "**Do** использовать оригинальные рисунки рядом с соответствующими действиями.",
+      "**Do** сохранять узнаваемое написание кнопок и видимый клавиатурный фокус."
+    ],
+    "donts": [
+      "**Don't** заменять оригинальные рисунки декоративными схемами или имитацией фактуры.",
+      "**Don't** превращать каждый абзац текущей инструкции в отдельную карточку."
+    ]
+  }
+}
