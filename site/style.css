@@ -147,7 +147,7 @@ td p { margin-bottom: .65em; }
 }
 
 /* Full guide: the same reading surface, with native navigation. */
-.mobile-tools { display: none; }
+.mobile-tools, .mobile-top { display: none; }
 .quick-links { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 40px; font-size: .9rem; }
 main > section + section { margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
 main > section > p, .prose p, .prose li { max-width: 70ch; }
@@ -173,14 +173,12 @@ summary { cursor: pointer; color: var(--green); }
 summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 900px) {
   .contents { display: none; }
-  body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-  [id] { scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom)); }
-  .mobile-tools { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 3; gap: 12px; align-items: center; padding: 10px max(22px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); background: var(--paper); border-top: 1px solid var(--rule); }
-  .mobile-contents { flex: 1; }
-  .mobile-contents summary, .mobile-top { min-height: 44px; padding: 9px 12px; font-size: 1rem; line-height: 26px; }
-  .mobile-contents summary { background: var(--soft); }
-  .mobile-top { display: block; }
-  .mobile-contents nav { position: absolute; left: 0; right: 0; bottom: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-height: calc(100dvh - 110px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; padding: 14px 28px; background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .mobile-tools { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .mobile-contents summary { min-height: 44px; padding: 10px 12px; font-size: 1rem; line-height: 1.5; background: var(--soft); }
+  .mobile-top { display: grid; place-items: center; position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 3; width: 48px; height: 48px; border-radius: 50%; background: var(--green); color: var(--paper); }
+  .mobile-top:hover { background: var(--ink); }
+  .mobile-contents nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain; padding: 12px 0 0; }
   .mobile-contents nav a { display: flex; align-items: center; min-height: 44px; padding: 9px 4px; font-size: .9rem; line-height: 1.5; }
   .mobile-contents .contents-heading { grid-column: 1 / -1; }
   .mobile-contents p.contents-heading { margin: 12px 0 0; padding: 12px 4px 4px; border-top: 1px solid var(--rule); }
@@ -190,11 +188,11 @@ summary:hover { text-decoration: underline; text-underline-offset: .2em; }
   .intro { padding-bottom: 22px; }
   .quick-links { padding-bottom: 32px; }
   main > section + section { margin-top: 28px; padding-top: 34px; }
-  .mobile-contents nav { grid-template-columns: minmax(0, 1fr); padding-inline: 22px; }
+  .mobile-contents nav { grid-template-columns: minmax(0, 1fr); }
   th, td { overflow-wrap: anywhere; }
 }
 @media print {
-  .mobile-tools, .quick-links, .recipe-links, .recipe-link { display: none; }
+  .mobile-tools, .mobile-top, .quick-links, .recipe-links, .recipe-link { display: none; }
   body { padding-bottom: 0; }
   .recipe, .illustration { break-inside: avoid; }
 }
