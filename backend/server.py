@@ -13,14 +13,13 @@ import re
 import sqlite3
 import sys
 from urllib.parse import unquote, urlsplit
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from markdown_it import MarkdownIt
 
 IDS = ('congee', 'oatmeal', 'sushi', 'rice-pudding', 'brownie', 'druzhba',
        'millet-porridge', 'buckwheat', 'pea-puree')
 MARKDOWN = MarkdownIt('js-default', {'html': False}).disable('image')
-MAX_REQUEST = 64 * 1024
 
 
 def render_markdown(source):
@@ -33,10 +32,6 @@ def render_markdown(source):
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec='microseconds')
-
-
-class Conflict(Exception):
-    pass
 
 
 class Store:
@@ -82,19 +77,6 @@ class Store:
     def read(self, recipe_id):
         return self.read_all()[recipe_id]
 
-    def save(self, recipe_id, title, body, version, epoch):
-        with closing(self.connect()) as db, db:
-            db.execute('BEGIN IMMEDIATE')
-            current = db.execute('SELECT * FROM recipes WHERE id=?', (recipe_id,)).fetchone()
-            if current['version'] != version or self.epoch(db) != epoch:
-                raise Conflict()
-            db.execute('INSERT INTO revisions SELECT * FROM recipes WHERE id=?', (recipe_id,))
-            db.execute('UPDATE recipes SET title=?, body_markdown=?, version=version+1, updated_at=? WHERE id=?',
-                       (title, body, now(), recipe_id))
-            db.execute('DELETE FROM revisions WHERE id=? AND version NOT IN (SELECT version FROM revisions WHERE id=? ORDER BY version DESC LIMIT 20)', (recipe_id, recipe_id))
-            row = db.execute('SELECT * FROM recipes WHERE id=?', (recipe_id,)).fetchone()
-            return self.public(row, epoch)
-
     def backup(self, target):
         target = Path(target)
         # Exclusive creation avoids overwriting an existing backup or the live DB.
@@ -102,13 +84,6 @@ class Store:
             pass
         with closing(self.connect()) as source, closing(sqlite3.connect(target)) as destination:
             source.backup(destination)
-
-    def restore_recipe(self, recipe_id, old_version, expected_version, expected_epoch):
-        with closing(self.connect()) as db:
-            row = db.execute('SELECT * FROM revisions WHERE id=? AND version=?', (recipe_id, old_version)).fetchone()
-        if not row:
-            raise ValueError('Requested revision is not retained')
-        return self.save(recipe_id, row['title'], row['body_markdown'], expected_version, expected_epoch)
 
 
 def restore_backup(source, target):
@@ -156,8 +131,8 @@ def render_page(template, recipes):
 class Handler(BaseHTTPRequestHandler):
     server_version = 'Panda'
 
-    def __init__(self, *args, store, site, origin, **kwargs):
-        self.store, self.site, self.origin = store, Path(site).resolve(), origin
+    def __init__(self, *args, store, site, **kwargs):
+        self.store, self.site = store, Path(site).resolve()
         super().__init__(*args, **kwargs)
 
     def send(self, status, body, content_type='application/json; charset=utf-8'):
@@ -171,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         if status == 405:
-            self.send_header('Allow', 'GET, PUT' if self.path.startswith('/panda/api/') else 'GET')
+            self.send_header('Allow', 'GET')
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)
@@ -190,12 +165,10 @@ class Handler(BaseHTTPRequestHandler):
             match = re.fullmatch(r'/panda/api/recipes/([^/]+)', path)
             if not match or match[1] not in IDS:
                 self.error(404, 'not_found', 'Рецепт не найден.')
-            elif self.command not in ('GET', 'PUT'):
+            elif self.command != 'GET':
                 self.error(405, 'method_not_allowed', 'Этот метод не поддерживается.')
-            elif self.command == 'GET':
-                self.send(200, self.store.read(match[1]))
             else:
-                self.save_recipe(match[1])
+                self.send(200, self.store.read(match[1]))
         elif self.command != 'GET':
             self.error(405, 'method_not_allowed', 'Этот метод не поддерживается.')
         elif path in ('/panda/', '/panda/index.html'):
@@ -210,52 +183,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.send(200, target.read_bytes(), mimetypes.guess_type(target)[0] or 'application/octet-stream')
         else:
             self.error(404, 'not_found', 'Страница не найдена.')
-
-    def save_recipe(self, recipe_id):
-        if self.headers.get_all('Origin') != [self.origin]:
-            return self.error(403, 'forbidden_origin', 'Сохранение с этого адреса не разрешено.')
-        content_type = self.headers.get_all('Content-Type') or []
-        if len(content_type) != 1 or content_type[0].split(';')[0].strip().lower() != 'application/json':
-            return self.error(415, 'unsupported_media_type', 'Ожидается application/json.')
-        lengths = self.headers.get_all('Content-Length') or []
-        if len(lengths) != 1 or not re.fullmatch(r'[0-9]+', lengths[0]) or self.headers.get('Transfer-Encoding'):
-            return self.error(400, 'invalid_request', 'Нужна корректная длина тела запроса.')
-        decimal_length = lengths[0].lstrip('0') or '0'
-        maximum = str(MAX_REQUEST)
-        if (len(decimal_length) > len(maximum)
-                or len(decimal_length) == len(maximum) and decimal_length > maximum):
-            return self.error(413, 'payload_too_large', 'Запрос превышает 64 КиБ.')
-        length = int(decimal_length)
-        try:
-            def unique(pairs):
-                result = {}
-                for key, value in pairs:
-                    if key in result:
-                        raise ValueError('Duplicate field')
-                    result[key] = value
-                return result
-            payload = json.loads(self.rfile.read(length), object_pairs_hook=unique,
-                                 parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Invalid constant')))
-            if not isinstance(payload, dict) or set(payload) != {'title', 'body_markdown', 'version', 'store_epoch'}:
-                raise ValueError('Fields')
-            title, body, version, epoch = (payload[k] for k in ('title', 'body_markdown', 'version', 'store_epoch'))
-            if not isinstance(title, str) or not title.strip() or not 1 <= len(title) <= 120:
-                raise ValueError('Title')
-            if not isinstance(body, str) or not body.strip() or not 1 <= len(body) <= 12000:
-                raise ValueError('Body')
-            title.encode('utf-8')
-            body.encode('utf-8')
-            if type(version) is not int or version < 1:
-                raise ValueError('Version')
-            if not isinstance(epoch, str) or str(UUID(epoch)) != epoch:
-                raise ValueError('Epoch')
-        except (ValueError, TypeError, UnicodeError, RecursionError):
-            return self.error(400, 'invalid_request', 'Проверьте название, текст и версию рецепта.')
-        try:
-            saved = self.store.save(recipe_id, title, body, version, epoch)
-        except Conflict:
-            return self.error(409, 'conflict', 'Версия рецепта изменилась. Черновик сохранён в редакторе; обновите рецепт перед повторным сохранением.')
-        self.send(200, saved)
 
     def dispatch(self):
         self.connection.settimeout(15)
@@ -279,30 +206,20 @@ def main():
     restore = commands.add_parser('restore-backup')
     restore.add_argument('source', type=Path)
     restore.add_argument('target', type=Path)
-    recipe = commands.add_parser('restore-recipe')
-    recipe.add_argument('id', choices=IDS)
-    recipe.add_argument('old_version', type=int)
-    recipe.add_argument('--expected-version', required=True, type=int)
-    recipe.add_argument('--expected-epoch', required=True)
     args = parser.parse_args()
     if args.command == 'restore-backup':
         restore_backup(args.source, args.target)
         print(f'Restored separate database: {args.target}; store_epoch rotated')
         return
-    if args.command in ('backup', 'restore-recipe') and not args.db.is_file():
+    if args.command == 'backup' and not args.db.is_file():
         parser.error('The source database must already exist')
     store = Store(args.db, args.seed)
     if args.command == 'backup':
         store.backup(args.target)
         print(f'Consistent backup: {args.target}')
-    elif args.command == 'restore-recipe':
-        print(json.dumps(store.restore_recipe(args.id, args.old_version, args.expected_version, args.expected_epoch), ensure_ascii=False))
     else:
-        origin = os.environ.get('PANDA_ORIGIN')
-        if not origin or urlsplit(origin).scheme not in ('http', 'https') or not urlsplit(origin).netloc or urlsplit(origin).path or urlsplit(origin).query or urlsplit(origin).fragment:
-            parser.error('PANDA_ORIGIN must be an explicit HTTP(S) origin without path')
         site = Path(os.environ.get('PANDA_SITE', Path(__file__).resolve().parent.parent / 'site'))
-        server = ThreadingHTTPServer((os.environ.get('PANDA_HOST', '0.0.0.0'), int(os.environ.get('PANDA_PORT', 8080))), partial(Handler, store=store, site=site, origin=origin))
+        server = ThreadingHTTPServer((os.environ.get('PANDA_HOST', '0.0.0.0'), int(os.environ.get('PANDA_PORT', 8080))), partial(Handler, store=store, site=site))
         print(f'Panda listening on {server.server_address}', flush=True)
         server.serve_forever()
 

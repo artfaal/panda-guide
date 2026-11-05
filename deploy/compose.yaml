@@ -8,7 +8,6 @@ services:
     user: "1000:1000"
     read_only: true
     environment:
-      PANDA_ORIGIN: https://pub.artfaal.ru
       PANDA_DB: /data/panda.sqlite3
       PANDA_SITE: /app/site
       PANDA_HOST: 0.0.0.0
