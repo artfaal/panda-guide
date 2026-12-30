@@ -21,11 +21,11 @@ PANDA_DATA=/tmp/panda-guide-data
 
 ## Контракт публикации
 
-Канонические файлы настройки — [Compose](../deploy/compose.yaml) и [маршруты nginx](../deploy/nginx-panda.conf). Локально Compose использует `../backend` и `../site`, а свой `./data` подключает на запись. Путь сайта переопределяется через `PANDA_SITE_HOST`. Каталог данных должен быть доступен UID/GID `1000:1000`; код и сайт подключены только для чтения.
+Канонические файлы настройки — [Compose](../deploy/compose.yaml) и [маршруты nginx](../deploy/nginx-panda.conf). Локально Compose использует `../backend` и `../site`, а свой `./data` подключает на запись. Путь сайта переопределяется через `PANDA_SITE_HOST`. Каталог данных должен быть доступен UID/GID `1001:1001`; код и сайт подключены только для чтения.
 
-На Orion код и Compose находятся в `/var/docker/compose/panda-guide/backend/` и `/var/docker/compose/panda-guide/deploy/compose.yaml`. Файл `deploy/.env` задаёт `PANDA_SITE_HOST=/var/docker/compose/pub/data/panda`: контейнер читает существующий публичный каталог сайта без второй копии или симлинка. SQLite и резервные копии находятся в `/var/docker/compose/panda-guide/deploy/data/`, вне публикуемого каталога.
+На Ukko (`ssh ukko.artfaal.ru`) код и Compose находятся в `/var/docker/compose/panda-guide/backend/` и `/var/docker/compose/panda-guide/deploy/compose.yaml`. Файл `deploy/.env` задаёт `PANDA_SITE_HOST=/var/docker/compose/pub/data/panda`: контейнер читает существующий публичный каталог сайта без второй копии или симлинка. SQLite и резервные копии находятся в `/var/docker/compose/panda-guide/deploy/data/`, вне публикуемого каталога.
 
-Контейнер `panda-api` работает в существующей Docker-сети `caddy` без опубликованного порта. nginx передаёт ему только `/panda/`, `/panda/index.html` и `/panda/api/`; прочие ресурсы Panda остаются в статическом каталоге. Docker DNS повторно разрешает адрес upstream после перезапуска. Ошибка API возвращается читателю, без подмены страницы старым статическим HTML.
+Проект Compose называется `panda-guide`, чтобы не пересекаться с другими каталогами `deploy/` на хосте. Контейнер `panda-api` работает в существующей Docker-сети `caddy` без опубликованного порта. nginx передаёт ему только `/panda/`, `/panda/index.html` и `/panda/api/`; прочие ресурсы Panda остаются в статическом каталоге. Docker DNS повторно разрешает адрес upstream после перезапуска. Ошибка API возвращается читателю, без подмены страницы старым статическим HTML.
 
 При изменении кода сервиса выполняйте из каталога `deploy/` команду `docker compose up -d --build --force-recreate panda-api`: код подключён как bind mount, поэтому одной пересборки образа недостаточно для перезапуска Python.
 
@@ -49,7 +49,7 @@ docker compose exec -T panda-api python server.py --db /data/panda.sqlite3 \
   backup /data/backups/panda-before-change.sqlite3
 ```
 
-Каталог `data/backups` должен сохранять права записи для UID/GID `1000:1000`.
+Каталог `data/backups` должен сохранять права записи для UID/GID `1001:1001`.
 
 Не копируйте только файл открытой БД обычной файловой командой: такой способ не заменяет согласованный backup, особенно при наличии WAL. Резервные копии не публикуются и не коммитятся.
 

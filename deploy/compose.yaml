@@ -1,3 +1,5 @@
+name: panda-guide
+
 services:
   panda-api:
     build:
@@ -5,7 +7,7 @@ services:
     image: panda-api:local
     container_name: panda-api
     restart: unless-stopped
-    user: "1000:1000"
+    user: "1001:1001"
     read_only: true
     environment:
       PANDA_DB: /data/panda.sqlite3
